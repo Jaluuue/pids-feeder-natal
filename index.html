@@ -77,6 +77,11 @@ small{font-size:1.45rem;color:var(--mute);font-weight:500;margin-top:.45rem}
 .n>.g{position:relative;z-index:2;margin:-.7rem -.9rem;border-radius:.9rem;box-shadow:0 .5rem 0 #0000002e;background:var(--gold);outline:.14rem solid var(--fold);outline-offset:-.75rem}
 .n .g .f{font-size:8.4rem}.n .g p{font-size:2.1rem;font-weight:700;margin-top:.7rem;letter-spacing:-.01em}
 .n.shut .g .f{text-decoration:line-through;text-decoration-thickness:.6rem}
+/* 3 menit terakhir: jam gate tutup berkedip neon. Animasi ada di #board karena isinya dirender ulang tiap detik */
+@keyframes kedip{0%,50%{--nc:#ffdc4f;--ng:0 0 .5rem #ffc400,0 0 1.6rem #ffb300}50.01%,to{--nc:#8a681f;--ng:none}}
+#board:has(.soon){animation:kedip 1s infinite}
+.n.soon>.g{background:#260c02;outline-color:var(--gold);color:var(--gold)}
+.n.soon .g .f{color:var(--nc,#ffdc4f);text-shadow:var(--ng,0 0 .5rem #ffc400)}
 
 #base{position:relative;flex:none;height:12.4rem;background:var(--red);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end}
 #scene{position:absolute;inset:.9rem 0 4.9rem}

@@ -17,7 +17,7 @@ Rancang ulang papan jadwal (PIDS) KA Feeder di Stasiun Bandung. Keluhan penumpan
 - Tema Natal, kreatif, tetap mudah dibaca penumpang.
 - Setiap baris wajib menampilkan **waktu gate tutup = 5 menit sebelum feeder berangkat**.
 - Gate buka punya kolom sendiri di antara Feeder berangkat dan Gate tutup, tiap menit :05 dan :35 untuk arah ke Padalarang.
-- Skill desain yang dipakai: `design-taste-frontend` (MOTION_INTENSITY 3: tidak ada animasi otomatis, hanya transisi `:active`). Tanpa emoji dan tanpa font Inter.
+- Skill desain yang dipakai: `design-taste-frontend` (MOTION_INTENSITY 3: tidak ada animasi otomatis, hanya transisi `:active`; pengecualian atas permintaan Jalu: jam gate tutup berkedip neon di 3 menit terakhir). Tanpa emoji dan tanpa font Inter.
 - Semua fitur lama dipertahankan.
 
 ## Konsep desain
