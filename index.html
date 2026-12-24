@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIDS Feeder Bandung, papan kado Natal</title>
+<meta name="claude:search" content="Rancangan ulang papan jadwal (PIDS) KA Feeder Bandung ke Padalarang berdasarkan susunan kolom papan aslinya. Papan dibungkus seperti kado Natal, dengan pita emas vertikal berisi waktu gate tutup untuk setiap keberangkatan. Ada jam, status gate, posisi kereta, pengumuman suara, dan simulasi waktu.">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--red:light-dark(#b01c2a,#5a0f1a);--deep:light-dark(#8d1420,#3c0911);--dark:light-dark(#5f0b15,#260409);
+--snow:light-dark(#fdfbf9,#1d0a0e);--ink:light-dark(#2a0c11,#fbf1ea);--mute:light-dark(#6d4a4e,#cdb0ae);--line:light-dark(#e3d5d3,#452229);
+--pine:light-dark(#14573a,#1a6242);--pine2:#0f442c;--gold:#f5c64f;--fold:#d9a02b;--brown:#3a1705;--paper:#fffaf5;--cap:light-dark(#fdfbf9,#e8d5d1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html{font-size:min(calc(100vw/120),calc(100dvh/67.5));--cols:22rem 26rem 24rem 14.5rem 16.5rem 17rem;overflow:clip}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{height:100dvh;overflow:clip;display:flex;flex-direction:column;background:var(--snow);color:var(--ink);font:500 1.5rem/1.15 Outfit,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+[lang=en]{font-weight:400}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#top{position:relative;flex:none;height:12.6rem;background:var(--red);color:var(--paper)}
+#top::before{content:"";position:absolute;inset:0;opacity:.28;background:radial-gradient(circle,#fff .15rem,transparent .19rem) 2rem 3rem/12rem 9rem,radial-gradient(circle,#fff .09rem,transparent .13rem) 7rem 6rem/8rem 11rem}
+/* Satu lampu untuk satu perjalanan hari ini */
+#garland{position:absolute;left:0;right:0;top:0;height:3rem}
+#garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#garland path{fill:none;stroke:var(--dark);stroke-width:3;vector-effect:non-scaling-stroke}
+#garland button{position:absolute;width:1.3rem;height:1.9rem;margin-left:-.65rem;padding:0;border:0;cursor:pointer;border-radius:45% 45% 50% 50%/35% 35% 65% 65%;background:var(--gold)}
+#garland button::before{content:"";position:absolute;left:.3rem;right:.3rem;top:-.4rem;height:.55rem;background:var(--dark);border-radius:.1rem}
+#garland button::after{content:"";position:absolute;inset:-.6rem -.5rem}
+#garland .past{background:var(--deep)}#garland .next{background:#fff;box-shadow:0 0 0 .3rem var(--gold)}
+#bar{position:absolute;inset:3.35rem 3.5rem auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+h1{font-size:3.5rem;font-weight:700;letter-spacing:-.025em;line-height:1}
+#bar p{font-size:1.6rem;margin-top:.45rem}
+#clock{font-size:5.2rem;font-weight:800;letter-spacing:-.02em;line-height:.9;white-space:nowrap}
+#clock small{font-size:2.6rem;font-weight:600;color:inherit;letter-spacing:0;margin:0}
+#info{text-align:right}#wish{font-size:2.2rem!important;font-weight:600;margin:0!important}
+#info b{color:var(--gold);font-weight:700}
+#bow{position:absolute;left:50%;bottom:-3.1rem;width:19rem;height:7.6rem;transform:translateX(-50%);z-index:3;overflow:visible}
+
+#board{flex:1 1 0;min-height:0;position:relative;display:grid;grid-template-rows:7.7rem minmax(0,2.15fr) repeat(4,minmax(0,1fr));background:var(--snow)}
+.edge{position:absolute;left:0;width:100%;height:1.5rem;fill:var(--snow)}
+.r{display:grid;grid-template-columns:var(--cols);align-items:stretch}
+.r>div{display:flex;flex-direction:column;justify-content:center;white-space:nowrap;padding-left:1.2rem;line-height:1}
+.r>div:nth-child(2){padding-left:1.8rem}
+.r>div:first-child{padding-left:3.5rem}
+.r:not(.h,.n)>div:not(.g){border-top:.13rem solid var(--line)}
+.h>div{justify-content:flex-end;padding-bottom:1rem;font-size:1.6rem;font-weight:700}
+.h [lang=en]{font-size:1.35rem;color:var(--mute);margin-top:.35rem}
+small{font-size:1.45rem;color:var(--mute);font-weight:500;margin-top:.45rem}
+.no{font-size:2.9rem;font-weight:700;letter-spacing:-.01em}
+.f{font-size:4.9rem;font-weight:800;letter-spacing:-.025em;line-height:.9}
+.a{font-size:3rem;font-weight:500}.w{font-size:3.6rem;font-weight:700}.w b{color:var(--red)}
+:root[data-theme=dark] .w b{color:#ffa3a3}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .w b{color:#ffa3a3}}
+.s{font-size:1.65rem;font-weight:600}
+/* Pita emas: gate tutup di setiap baris */
+.r>.g{align-items:center;padding:0;background:linear-gradient(90deg,var(--fold) 0 .5rem,var(--gold) .5rem 1rem,var(--fold) 1rem 1.12rem,transparent 1.12rem calc(100% - 1.12rem),var(--fold) calc(100% - 1.12rem) calc(100% - 1rem),var(--gold) calc(100% - 1rem) calc(100% - .5rem),var(--fold) calc(100% - .5rem)) var(--gold);color:var(--brown)}
+.g .f{font-size:4.6rem}
+.h>.g{font-size:2.1rem;font-weight:800;padding-bottom:.9rem}.h .g [lang=en]{color:var(--brown)}
+/* Pita mendatar: kereta berikutnya */
+.n{position:relative;color:var(--paper);background:var(--pine);--b:var(--pine)}
+.n::before{content:"";position:absolute;inset:.55rem 0;border-block:.14rem solid var(--gold);pointer-events:none}
+.n.soon{background:#c2202f}.n.shut{background:var(--dark)}.n.off{background:var(--deep)}
+.n small,.n .w b{color:inherit!important}
+.n .k{font-size:1.7rem;font-weight:600;margin-bottom:.8rem}.n .no{font-size:3.9rem}
+.n .f{font-size:8.6rem}.n .a{font-size:3.6rem}.n .w{font-size:4.6rem}
+.n .s{font-size:2.35rem;font-weight:700;white-space:normal;line-height:1.05;letter-spacing:-.01em;padding-right:1.5rem}
+.n>.g{position:relative;z-index:2;margin:-.7rem -.9rem;border-radius:.9rem;box-shadow:0 .5rem 0 #0000002e;background:var(--gold);outline:.14rem solid var(--fold);outline-offset:-.75rem}
+.n .g .f{font-size:8.4rem}.n .g p{font-size:2.1rem;font-weight:700;margin-top:.7rem;letter-spacing:-.01em}
+.n.shut .g .f{text-decoration:line-through;text-decoration-thickness:.6rem}
+
+#base{position:relative;flex:none;height:12.4rem;background:var(--red);color:var(--paper);display:flex;flex-direction:column;justify-content:flex-end}
+#scene{position:absolute;inset:.9rem 0 4.9rem}
+#scene>*,.lm,.pine{position:absolute}
+#hills{inset:auto 0 0;width:100%;height:85%}
+.lm{bottom:0;transform:translateX(-50%);height:5.6rem}.lm svg{height:100%;display:block}.pine{bottom:0}
+.D{fill:var(--dark)}.S{fill:var(--cap)}.W{fill:var(--gold)}.P{fill:var(--pine2)}
+.lb{position:absolute;bottom:4rem;white-space:nowrap;font-size:1.6rem;font-weight:600;line-height:1.15}
+#rail{left:13%;right:13%;bottom:-.35rem;height:.7rem;border-radius:1rem;background:repeating-linear-gradient(120deg,#fffaf5 0 1rem,#c93443 1rem 2rem);z-index:1}
+#train{bottom:.35rem;width:19rem;transform:translateX(-50%);z-index:1}#train svg{display:block;width:100%;overflow:visible}
+#train p{position:absolute;left:50%;bottom:calc(100% + .5rem);white-space:nowrap;font-size:1.45rem;font-weight:600;background:var(--paper);color:#2a0c11;border-radius:.5rem;padding:.25rem .8rem}
+#train p:empty{display:none}
+#msg0{position:relative;height:4.9rem;background:var(--deep);display:flex;align-items:center;gap:1.6rem;padding:0 3.5rem}
+#msg0 p{font-size:2.35rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap}#msg0 p [lang=en]{font-size:1.65rem;margin-left:1rem}
+.ctl{margin-left:auto;display:flex;gap:.7rem}
+.ctl button{font:500 max(1.25rem,12px) Outfit,sans-serif;white-space:nowrap;color:var(--paper);background:var(--dark);border:0;border-radius:99px;padding:.65em 1.1em;cursor:pointer}
+.ctl button:hover{background:var(--pine)}.ctl button:active{transform:scale(.97)}.ctl [hidden]{display:none}
+:fullscreen .ctl{display:none}
+
+/* Layar 16:10 dan lebih tinggi: tambah satu baris */
+#board .r:nth-child(7){display:none}
+@media (max-aspect-ratio:17/10){#board{grid-template-rows:7.7rem minmax(0,2.15fr) repeat(5,minmax(0,1fr))}#board .r:nth-child(7){display:grid}}
+/* Layar tegak dan ponsel */
+@media (max-aspect-ratio:5/4){
+html{font-size:min(calc(100vw/56),calc(100dvh/108));--cols:10.5rem 11.25rem 12.5rem 10.25rem minmax(0,1fr)}
+#top{height:23rem}#garland button{width:1rem;height:1.5rem;margin-left:-.5rem}#garland button::before{left:.2rem;right:.2rem}
+#bar{inset:4rem 2rem auto;grid-template-columns:minmax(0,1fr);row-gap:1rem}h1{font-size:3.7rem}#bar p{font-size:1.9rem}#wish{font-size:1.9rem!important}
+#info{display:flex;justify-content:space-between}#info p{margin:0}
+#clock{justify-self:center;font-size:6rem;margin-top:.2rem}#bow{width:15rem;height:6rem;bottom:-2.6rem}
+#board{grid-template-rows:9rem minmax(0,2.6fr) repeat(5,minmax(0,1fr))}
+.r>div,.r>div:nth-child(2){padding-left:.8rem}.r>div:first-child{padding-left:2rem}.r:not(.n)>.s{display:none}
+.h>div{white-space:normal;font-size:1.65rem}.h [lang=en]{font-size:1.5rem}.h>.g{font-size:1.9rem;text-align:center}
+.no{font-size:2.5rem}.f{font-size:3.6rem}.g .f{font-size:3.7rem}.a{font-size:2.6rem}.w{font-size:2.9rem}small{font-size:1.6rem}
+.n{grid-template-rows:minmax(0,1fr) auto}.n .k{font-size:1.6rem;white-space:normal}.n .no{font-size:2.6rem}.n .f{font-size:3.8rem}.n .g .f{font-size:4.3rem}.n .a{font-size:2.8rem}.n .w{font-size:3.1rem}.n .g p{font-size:1.8rem;white-space:normal;text-align:center;padding:0 1rem}
+.n>.s{grid-column:1/-1;order:9;font-size:3rem;padding:.4rem 2rem 1.9rem!important;flex-direction:row!important;justify-content:flex-start!important;align-items:baseline;gap:1rem}.n .s small{font-size:1.9rem}
+.n>.g{margin:-.6rem -.4rem .4rem}.n.shut .g .f{text-decoration-thickness:.3rem}
+#base{height:18.5rem}#scene{bottom:10.5rem}.lm{height:4.4rem}#train{width:12rem}#train p{font-size:1.7rem}.lb{display:none}
+#msg0{height:10.5rem;flex-wrap:wrap;padding:.8rem 2rem;gap:.7rem;align-content:center}#msg0 p{font-size:2.3rem;white-space:normal;width:100%}#msg0 p [lang=en]{font-size:1.7rem;margin:.2rem 0 0;display:block}.ctl{margin:0}
+}
+dialog{margin:auto;width:min(720px,94vw);max-height:90dvh;overflow:auto;border:0;border-radius:18px;padding:24px;background:var(--snow);color:var(--ink);font-size:16px;line-height:1.5}
+dialog::backdrop{background:#24040999}
+dialog h2{font-size:26px;letter-spacing:-.02em}dialog h3{font-size:18px;margin:24px 0 10px}
+dialog p{font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row label{display:grid;gap:5px;font-size:14px}
+dialog button,dialog select,dialog input,textarea{font:500 16px Outfit,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--mute);background:transparent;color:var(--ink)}
+dialog option{color:#2a0c11;background:#fff}
+dialog button{cursor:pointer}dialog button:hover{border-color:var(--red)}dialog button:active{transform:scale(.98)}
+dialog button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fffaf5}
+textarea{width:100%;height:170px;padding:10px 14px;margin:8px 0;line-height:1.5}
+summary{cursor:pointer;font-size:18px;font-weight:600;margin-top:22px;min-height:32px}
+.scroll{overflow-x:auto}#all{border-collapse:collapse}#all td,#all th{font-size:15px;text-align:left;padding:6px 14px 6px 0;font-weight:500;border-top:1px solid var(--line);white-space:nowrap}
+#src{font-size:14px;margin-top:22px;color:var(--mute)}
+</style>
+</head>
+<body>
+<header id="top">
+<div id="garland"></div>
+<div id="bar"><div><h1 id="dest"></h1><p lang="en" id="destsub"></p></div><div id="clock"></div><div id="info"><p id="wish"></p><p id="left"></p></div></div>
+<svg id="bow" viewBox="0 0 240 96" aria-hidden="true">
+<g fill="#14573a"><path d="M120 44C96 20 60 6 34 2c8 20 40 44 86 42zM120 44c24-24 60-38 86-42-8 20-40 44-86 42zM120 48C92 50 52 66 36 88c26 2 64-14 84-40zM120 48c28 2 68 18 84 40-26 2-64-14-84-40z"/></g>
+<path fill="#d9a02b" d="M108 50 78 94l17-4 9 6 16-40zM132 50l30 44-17-4-9 6-16-40z"/>
+<path fill="#f5c64f" d="M120 46C96 8 34 2 24 26c-10 28 48 48 96 20zM120 46c24-38 86-44 96-20 10 28-48 48-96 20z"/>
+<path fill="#d9a02b" d="M112 45C90 26 54 20 48 32c-6 14 32 24 64 13zM128 45c22-19 58-25 64-13 6 14-32 24-64 13z"/>
+<rect x="103" y="29" width="34" height="33" rx="9" fill="#f5c64f"/><path fill="none" stroke="#d9a02b" stroke-width="3" d="M112 32v27M128 32v27"/>
+<g fill="#c93443"><circle cx="78" cy="66" r="6"/><circle cx="89" cy="71" r="5"/><circle cx="162" cy="66" r="6"/><circle cx="151" cy="71" r="5"/></g>
+</svg>
+</header>
+<main id="board" role="table" aria-label="Jadwal keberangkatan"></main>
+<footer id="base">
+<svg class="edge" style="top:-1px" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1200v7q-32 26-64 0-18 12-38 0-36 34-70 0-14 10-28 0q-32 26-64 0-18 12-38 0-36 34-70 0-14 10-28 0q-32 26-64 0-18 12-38 0-36 34-70 0-14 10-28 0q-32 26-64 0-18 12-38 0-36 34-70 0-14 10-28 0q-32 26-64 0-18 12-38 0-36 34-70 0-14 10-28 0q-32 26-64 0-18 12-38 0-36 34-70 0-14 10-28 0z"/></svg>
+<div id="scene">
+<svg id="hills" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--deep)" d="M0 62c120-52 230-34 340 0s230-60 380-20 210 20 300-6 120-10 180 8v60H0z"/></svg>
+<div id="marks" aria-hidden="true" style="inset:0"></div><div id="rail" aria-hidden="true"></div>
+<div id="train"><p></p>
+<svg viewBox="0 0 330 58" aria-hidden="true">
+<g><rect x="0" y="38" width="66" height="12" rx="3" fill="#14573a"/><rect x="70" y="38" width="66" height="12" rx="3" fill="#14573a"/>
+<path fill="#fffaf5" d="M6 14h26v24H6zM102 18h28v20h-28z"/><path fill="#c93443" d="M36 20h24v18H36zM76 12h22v26H76z"/><path fill="#f5c64f" d="M17 14h5v24h-5zM46 20h5v18h-5zM85 12h5v26h-5zM114 18h5v20h-5zM13 8l6 6 6-6 2 6H11zM42 14l6 6 6-6 2 6H40zM81 6l6 6 6-6 2 6H79zM110 12l6 6 6-6 2 6h-16z"/></g>
+<g fill="#fffaf5"><rect x="140" y="16" width="82" height="34" rx="5"/><path d="M231 16h62c18 0 34 15 36 34H231a5 5 0 0 1-5-5V21a5 5 0 0 1 5-5z"/></g>
+<path fill="#c93443" d="M140 39h82v6h-82zM226 39h99l3 6H226z"/>
+<g fill="#2a0c11"><path d="M147 22h68v12h-68zM233 22h48v12h-48zM288 22h6c10 1 18 6 23 12h-29z"/><path d="M8 50h16v7H8zM42 50h16v7H42zM78 50h16v7H78zM112 50h16v7h-16zM152 50h22v6h-22zM190 50h22v6h-22zM238 50h22v6h-22zM286 50h22v6h-22z"/></g>
+<g fill="#f5c64f"><path d="M151 25h12v9h-12zM169 25h12v9h-12zM187 25h12v9h-12zM237 25h12v9h-12zM255 25h12v9h-12z"/></g>
+<path fill="#c93443" d="M262 14c3-14 14-18 25-14-5 3 4 8 5 14z"/><circle cx="288" cy="1" r="4.5" fill="#fff"/><rect x="258" y="11" width="38" height="7" rx="3.5" fill="#fff"/>
+</svg></div>
+</div>
+<div id="msg0"><p id="rule"></p><div class="ctl"><button id="demo" hidden>Lihat contoh jam operasional</button><button id="live" hidden>Simulasi, kembali ke jam asli</button><button id="open">Pengaturan</button></div></div>
+</footer>
+<dialog id="cfg" aria-labelledby="cfgt">
+<div class="row" style="justify-content:space-between;align-items:center"><h2 id="cfgt">Pengaturan</h2><button id="close">Tutup</button></div>
+<h3>Papan</h3>
+<div class="row"><button id="bp">Ke Padalarang</button><button id="pb">Ke Bandung</button><button id="snd" aria-pressed="false">Suara mati</button><button id="full">Layar penuh</button><label>Tampilan <select id="theme"><option value="">Ikuti perangkat</option><option value="light">Terang</option><option value="dark">Gelap</option></select></label></div>
+<h3>Lihat tiap keadaan</h3>
+<div class="row" id="pre"><button data-s="wait">Menunggu</button><button data-s="open">Gate buka</button><button data-s="soon">Hampir tutup</button><button data-s="shut">Gate ditutup</button><button data-s="night">Layanan selesai</button></div>
+<h3>Simulasi dan aturan gate</h3>
+<div class="row"><label>Mulai jam <input type="time" id="sim"></label><label>Kecepatan <select id="spd"><option value="1">1×</option><option value="10">10×</option><option value="60">60×</option></select></label><label>Gate buka sebelum tutup <select id="gopen"><option value="10">10 menit</option><option value="15" selected>15 menit</option><option value="25">25 menit</option></select></label><label>Gate tutup <select id="gate"><option value="3">3 menit</option><option value="5" selected>5 menit</option><option value="10">10 menit</option></select></label></div>
+<details><summary>Semua jadwal hari ini</summary><div class="scroll"><table id="all"></table></div></details>
+<details><summary>Ubah jadwal arah ini</summary><p>Satu perjalanan per baris: jam berangkat, jam di Cimahi, jam tiba.</p><textarea id="ed" aria-label="Jadwal"></textarea><div class="row"><button id="save">Simpan jadwal</button><button id="reset">Pakai jadwal awal</button></div><p id="msg" role="status"></p></details>
+<p id="src"></p>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i),p=n=>String(Math.floor(n)).padStart(2,'0');
+const hm=s=>p(s/3600%24)+':'+p(s%3600/60),mm=m=>hm(m*60);
+const en=t=>`<span lang="en">${t}</span>`;
+// Jadwal Integrasi 12-03-26: tiap 30 menit 05:46-20:46, perjalanan selang-seling berhenti di Karawang.
+// Nomor kereta mengikuti pola papan lama: G1004 untuk 05:46, naik dua tiap perjalanan.
+const ROWS=Array.from({length:31},(_,k)=>346+k*30),WH={};
+ROWS.forEach((d,k)=>WH[d*60]={go:mm(d+37),krw:k%2?mm(d+58):'',hlm:mm(d+37+(k%2?36:29)),no:'G'+(1004+k*2),arr:(d+18)*60});
+const BASE={bp:ROWS.map(d=>[d,d+12,d+18].map(mm).join(' ')).join('\n'),pb:'07:02 07:29 07:39\n09:25 09:34 09:44\n11:00 11:09 11:19\n13:40 13:49 13:59\n16:15 16:24 16:34\n18:15 18:24 18:34\n19:30 19:39 19:49'};
+const NAMES={bp:['Bandung','Cimahi','Padalarang'],pb:['Padalarang','Cimahi','Bandung']};
+const XS=[21,50,79];
+let data={...BASE},dir='bp',sim=null,t0=0,spd=1,sound=false,said=new Set,trips=[],wishT=0;
+try{Object.assign(data,JSON.parse(localStorage.getItem('jadwal2')||'{}'))}catch(e){}
+
+function parse(s){const out=[];for(const l of String(s).split('\n').filter(l=>l.trim())){const m=[...l.matchAll(/(\d{1,2})[.:](\d\d)/g)].map(a=>+a[1]<24&&+a[2]<60?a[1]*3600+a[2]*60:NaN);if(m.length!==3||!(m[0]<m[1]&&m[1]<m[2]))return null;out.push(m)}return out.length?out.sort((a,b)=>a[0]-b[0]):null}
+const wib=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function now(){if(sim===null){const[h,m,s]=wib.format(new Date).split(':').map(Number);return h%24*3600+m*60+s}return(sim+(performance.now()-t0)/1000*spd)%86400}
+// Tiga keberangkatan pertama dari Bandung hanya Senin-Sabtu
+function list(day){const a=parse(data[dir])||parse(BASE[dir]);const b=dir==='bp'&&day===0?a.filter(t=>t[0]>24360):a;return b.length?b:a}
+const wh=r=>dir==='bp'&&WH[r[0]]?.arr===r[2]?WH[r[0]]:null;
+const set=(id,h)=>{const e=$(id);if(e._h!==h)e.innerHTML=e._h=h};
+let ac;
+function bells(){ac=ac||new AudioContext();ac.resume();[659,659,659,0,659,659,659,0,659,784,523,587,659].forEach((f,k)=>{if(!f)return;for(const[m,v]of[[1,.12],[2.76,.03]]){const o=ac.createOscillator(),a=ac.createGain(),s=ac.currentTime+k*.19;o.frequency.value=f*m;a.gain.setValueAtTime(v,s);a.gain.exponentialRampToValueAtTime(.001,s+.5);o.connect(a);a.connect(ac.destination);o.start(s);o.stop(s+.5)}})}
+function say(key,text){if(!sound||said.has(key))return;said.add(key);try{bells();setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(text+' Selamat Natal.');u.lang='id-ID';speechSynthesis.speak(u)}catch(e){}},2700)}catch(e){}}
+
+
+const span=s=>s<60?Math.ceil(s)+' detik':s<3600?Math.ceil(s/60)+' menit':Math.floor(s/3600)+' jam'+(Math.floor(s%3600/60)?' '+Math.floor(s%3600/60)+' menit':'');
+const spanEn=s=>'in '+(s<3600?Math.ceil(s/60)+' min':Math.floor(s/3600)+' h '+Math.floor(s%3600/60)+' min');
+function tick(){
+  const n=now(),N=NAMES[dir],day=new Date(Date.now()+25200000).getUTCDay(),g=$('gate').value*60,go=$('gopen').value*60;
+  trips=list(day);const tmr=list((day+1)%7);
+  const i=trips.findIndex(t=>t[0]>n),over=i<0,run=trips.find(t=>t[0]<=n&&n<t[2]);
+  // Yang sudah berangkat keluar dari papan; sisa hari ini disambung jadwal besok
+  const q=[...(over?[]:trips.slice(i)).map(r=>({r})),...tmr.map(r=>({r,b:1}))].slice(0,6),last=trips[trips.length-1],bp=dir==='bp';
+  set('clock',`${hm(n)}<small>:${p(n%60)}</small>`);
+  const H=[bp?['Nomor kereta','Train no.']:['Tujuan','Destination'],['Feeder berangkat','Feeder departs'],['Gate tutup','Gate closes'],['Tiba '+(bp?N[2]:N[1]),'Feeder arrives'],bp?['Whoosh ke Halim','Whoosh departs']:['Tiba '+N[2],'Feeder arrives'],['Status','Status']];
+  let h='<div class="r h" role="row">'+H.map((c,k)=>`<div role="columnheader" class="${k===2?'g':k===5?'s':''}">${c[0]}<span lang="en">${c[1]===c[0]?'&nbsp;':c[1]}</span></div>`).join('')+'</div>';
+  q.forEach(({r,b},k)=>{
+    const v=wh(r),left=r[0]-n+(b?86400:0),cl=left-g,c1=v?.no||N[2],c1b=v?'KF-'+v.no.slice(1):'KA Feeder';
+    const st=over?'off':left<=g?'shut':left<=g+300?'soon':left<=g+go?'open':'wait';
+    const flag=!b&&r===last?'terakhir hari ini':'';
+    const [s1,s2]=k?b?['Terjadwal besok','Tomorrow']:[span(left)+' lagi',flag?'Terakhir, last train':spanEn(left)]:{off:['Layanan hari ini selesai','Service has ended today'],wait:['Tunggu, gate belum buka','Please wait'],open:['Silakan masuk gate','Please enter the gate'],soon:['Segera masuk gate','Hurry, gate is closing'],shut:['Gate sudah ditutup','Gate closed, ask our staff']}[st];
+    h+=`<div role="row" class="r ${k?'':'n '+st}"><div role="cell">${k?'':`<span class="k">${over?'Kereta pertama besok':flag?'Kereta terakhir':'Kereta berikutnya'}</span>`}<span class="no">${c1}</span><small>${c1b}</small></div>`
+      +`<div role="cell"><span class="f">${hm(r[0])}</span></div>`
+      +`<div role="cell" class="g"><span class="f">${hm(r[0]-g)}</span>${k?'':`<p>${st==='shut'?'sudah tutup':span(cl)+' lagi'}</p>`}</div>`
+      +`<div role="cell"><span class="a">${hm(bp?r[2]:r[1])}</span></div>`
+      +`<div role="cell"><span class="w"><b>${bp?v?.go||'–':hm(r[2])}</b></span></div>`
+      +`<div role="cell" class="s">${s1}<small lang="en">${s2}</small></div></div>`});
+  set('board',h);
+  // Kereta di panorama
+  const X=XS,tx=run?(n<run[1]?X[0]+(n-run[0])/(run[1]-run[0])*(X[1]-X[0]):X[1]+(n-run[1])/(run[2]-run[1])*(X[2]-X[1])):X[0];
+  $('train').style.left=tx+'%';const tp=$('train').firstElementChild,tl=run?`Kereta ${hm(run[0])} menuju ${n<run[1]?N[1]:N[2]}, tiba ${hm(n<run[1]?run[1]:run[2])}`:'';if(tp.textContent!==tl)tp.textContent=tl;tp.style.transform=`translateX(-${tx}%)`;
+  const m=$('gate').value;
+  set('rule',`Gate ditutup ${m} menit sebelum kereta berangkat <span lang="en">Gate closes ${m} minutes before departure</span>`);
+  set('left',over?`<b>${tmr.length}</b> kereta besok mulai ${hm(tmr[0][0])}`:`<b>${trips.length-i}</b> kereta lagi hari ini`);
+  lamps(trips.length,over?trips.length:i);
+  if(performance.now()>wishT)set('wish',greet);
+  $('demo').hidden=!(over&&sim===null);$('live').hidden=sim===null;
+  if(!over){const t=trips[i],left=t[0]-n;if(left<=g+600&&left>g+540)say(t[0]+'a',`Perhatian. Kereta feeder tujuan ${N[2]} berangkat pukul ${hm(t[0])}. Gate ditutup pukul ${hm(t[0]-g)}. Silakan masuk gate.`);if(left<=g&&left>g-60)say(t[0]+'g',`Gate kereta feeder tujuan ${N[2]} telah ditutup.`)}
+}
+function lamps(N,done){
+  let h='<svg viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0';
+  for(let s=0;s<6;s++)h+=`Q${s*100+50} 90 ${s*100+100} 0`;h+='"/></svg>';
+  for(let k=0;k<N;k++){const x=(k+.5)/N*6,t=x%1;h+=`<button data-k="${k}" class="${k<done?'past':k===done?'next':''}" style="left:${(x/6*100).toFixed(2)}%;top:${(4*t*(1-t)*45).toFixed(1)}%" aria-label="Perjalanan ${hm(trips[k][0])}"></button>`}
+  set('garland',h);
+}
+const md=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date).slice(5);
+const greet=md==='12-24'?'Besok Natal. Selamat berkumpul!':md==='12-25'?'Selamat Natal!':'Selamat Natal dan Tahun Baru!';
+const WISH=['Semoga perjalananmu hangat.','Selamat sampai di pelukan.','Semoga kuenya belum habis.','Damai Natal menyertaimu.'];
+
+$('garland').onclick=e=>{const b=e.target.closest('button'),r=b&&trips[b.dataset.k];if(!r)return;wishT=performance.now()+8000;set('wish',`Kereta ${hm(r[0])}. ${WISH[b.dataset.k%4]}`)};
+const LM={
+Bandung:'<svg viewBox="0 0 260 112"><path class="D" d="M10 66h240v46H10z"/><path class="S" d="m2 68 18-14h220l18 14z"/><path class="D" d="M94 46h72v66H94z"/><path class="S" d="m84 48 20-18h52l20 18z"/><path class="D" d="M116 18h28v12h-28z"/><path class="S" d="m110 20 14-10h12l14 10z"/><path class="D" d="M129 0h2v12h-2z"/><g class="W"><circle cx="130" cy="8" r="2.6"/><circle cx="130" cy="3" r="2.2"/><path d="M119 112V84a11 11 0 0 1 22 0v28zM20 100V84a6 6 0 0 1 12 0v16zM40 100V84a6 6 0 0 1 12 0v16zM60 100V84a6 6 0 0 1 12 0v16zM188 100V84a6 6 0 0 1 12 0v16zM208 100V84a6 6 0 0 1 12 0v16zM228 100V84a6 6 0 0 1 12 0v16zM102 56h8v12h-8zM126 56h8v12h-8zM150 56h8v12h-8z"/></g></svg>',
+Cimahi:'<svg viewBox="0 0 170 112"><path class="D" d="M8 72h50v40H8zM64 58h44v54H64zM114 78h48v34h-48z"/><path class="S" d="m0 74 33-24 33 24zM58 60l28-26 28 26zM106 80l32-22 32 22z"/><path class="W" d="M18 84h10v12H18zM38 84h10v12H38zM74 70h9v12h-9zM90 70h9v12h-9zM80 94h13v18H80zM124 90h9v11h-9zM143 90h9v11h-9z"/></svg>',
+Padalarang:'<svg viewBox="0 0 230 112"><path class="D" d="M14 112V78q100-60 202 0v34z"/><path class="S" d="M2 82Q115 4 228 82l-8 3Q115 24 10 85z"/><path class="W" d="M30 84h14v28H30zM52 78h14v34H52zM74 74h14v38H74zM96 72h14v40H96zM120 72h14v40h-14zM142 74h14v38h-14zM164 78h14v34h-14zM186 84h14v28h-14z"/></svg>',
+Halim:'<svg viewBox="0 0 170 112"><path class="D" d="M6 62h24v50H6zM34 76h22v36H34zM112 70h24v42h-24zM140 50h24v62h-24zM80 24h10l5 70H75zM64 92h42v8H64zM70 100h30v12H70z"/><path class="S" d="M6 58h24v5H6zM34 72h22v5H34zM112 66h24v5h-24zM140 46h24v5h-24zM62 89h46v4H62zM74 20h22v5H74z"/><path class="W" d="m85 2 6 9-2 9h-8l-2-9zM11 70h5v6h-5zM20 82h5v6h-5zM146 60h5v6h-5zM155 74h5v6h-5zM118 82h5v6h-5z"/></svg>'};
+const PINE='<svg viewBox="0 0 60 100" height="100%"><path class="D" d="M26 84h8v16h-8z"/><path class="P" d="M30 6 50 42H10zM30 28 56 66H4zM30 48l30 40H0z"/><path class="S" d="m30 0 9 17-6-3-4 5-3-5-5 3z"/></svg>';
+
+function setup(){
+  const N=NAMES[dir];
+  $('marks').innerHTML=N.map((s,k)=>`<div class="lm" style="left:${[6.6,50,93.2][k]}%">${LM[s]}</div><span class="lb" style="${['left:13%','left:54.5%','right:13%'][k]}">${s}</span>`).join('')+[27,29,38,40.5,66,68,74].map((x,k)=>`<div class="pine" style="left:${x}%;height:${[3.4,4.6,3.8][k%3]}rem">${PINE}</div>`).join('');
+  $('dest').textContent='KA Feeder ke '+N[2];$('destsub').textContent=`Feeder train from ${N[0]} to ${N[2]}`;
+  $('src').textContent=(dir==='bp'?'Jadwal Integrasi Whoosh dan KA Feeder, 12-03-26. Kereta 05:46, 06:16, dan 06:46 hanya Senin–Sabtu. Nomor kereta setelah G1016 meneruskan pola papan lama dan perlu dicek.':'Arah ke Bandung masih memakai cuplikan Metro TV, 2 Juni 2026, belum jadwal resmi.')+' Rancangan, belum papan resmi.';
+  $('ed').value=data[dir];$('msg').textContent='';
+  for(const d of['bp','pb'])$(d).setAttribute('aria-pressed',d===dir);
+  said.clear();tick();
+  $('all').innerHTML='<tr>'+[...N,...(dir==='bp'?['Whoosh','Karawang','Halim','No. kereta']:[])].map(h=>`<th>${h}</th>`).join('')+'</tr>'+trips.map(r=>{const v=wh(r);return'<tr>'+[...r.map(hm),...(dir==='bp'?[v?.go,v?.krw,v?.hlm,v?.no]:[])].map(c=>`<td>${c||'–'}</td>`).join('')+'</tr>'}).join('');
+}
+function simAt(s){sim=((s%86400)+86400)%86400;t0=performance.now();said.clear();tick()}
+for(const d of['bp','pb'])$(d).onclick=()=>{dir=d;setup()};
+$('snd').onclick=e=>{sound=!sound;e.target.textContent=sound?'Suara aktif':'Suara mati';e.target.setAttribute('aria-pressed',sound);if(sound){said.delete('on');say('on','Pengumuman suara aktif.')}};
+$('pre').onclick=e=>{const s=e.target.dataset.s;if(!s)return;const g=$('gate').value*60,go=$('gopen').value*60,t=trips[Math.floor(trips.length*.72)][0];$('cfg').close();simAt(s==='night'?77400:t-({wait:g+go+240,open:Math.min(g+720,g+go),soon:g+150,shut:200}[s]))};
+$('demo').onclick=()=>{const t=trips[Math.floor(trips.length*.72)][0];simAt(t-$('gate').value*60-840)};
+$('sim').oninput=()=>{const v=$('sim').value;if(v)simAt(v.split(':')[0]*3600+v.split(':')[1]*60)};
+$('spd').onchange=()=>{const c=now();spd=+$('spd').value;simAt(c)};
+$('live').onclick=()=>{sim=null;spd=1;$('spd').value=1;$('sim').value='';said.clear();tick()};
+$('gate').onchange=$('gopen').onchange=tick;
+$('full').onclick=()=>{$('cfg').close();document.documentElement.requestFullscreen?.().catch(()=>{})};
+const theme=v=>{if(v)document.documentElement.dataset.theme=v};
+try{const v=localStorage.getItem('tampilan')||'';$('theme').value=v;theme(v)}catch(e){}
+$('theme').onchange=e=>{const v=e.target.value;if(v)theme(v);else delete document.documentElement.dataset.theme;try{localStorage.setItem('tampilan',v)}catch(e){}};
+const store=()=>{try{localStorage.setItem('jadwal2',JSON.stringify(data))}catch(e){}};
+$('save').onclick=()=>{if(!parse($('ed').value)){$('msg').textContent='Format belum benar. Contoh baris: 06:22 06:34 06:41';return}data[dir]=$('ed').value;store();setup();$('msg').textContent='Jadwal disimpan'};
+$('reset').onclick=()=>{data[dir]=BASE[dir];store();setup();$('msg').textContent='Jadwal awal dipakai'};
+$('open').onclick=()=>$('cfg').showModal();$('close').onclick=()=>$('cfg').close();
+setup();setInterval(tick,250);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
