@@ -12,7 +12,7 @@
 --snow:light-dark(#fdfbf9,#1d0a0e);--ink:light-dark(#2a0c11,#fbf1ea);--mute:light-dark(#6d4a4e,#cdb0ae);--line:light-dark(#e3d5d3,#452229);
 --pine:light-dark(#14573a,#1a6242);--pine2:#0f442c;--gold:#f5c64f;--fold:#d9a02b;--brown:#3a1705;--paper:#fffaf5;--cap:light-dark(#fdfbf9,#e8d5d1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-html{font-size:min(calc(100vw/120),calc(100dvh/67.5));--cols:22rem 26rem 24rem 14.5rem 16.5rem 17rem;overflow:clip}
+html{font-size:min(calc(100vw/120),calc(100dvh/67.5));--cols:20rem 24rem 24rem 15rem 16rem 21rem;overflow:clip}
 *{box-sizing:border-box;min-width:0;margin:0}
 body{height:100dvh;overflow:clip;display:flex;flex-direction:column;background:var(--snow);color:var(--ink);font:500 1.5rem/1.15 Outfit,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 [lang=en]{font-weight:400}
@@ -29,10 +29,10 @@ body{height:100dvh;overflow:clip;display:flex;flex-direction:column;background:v
 #garland button::before{content:"";position:absolute;left:.3rem;right:.3rem;top:-.4rem;height:.55rem;background:var(--dark);border-radius:.1rem}
 #garland button::after{content:"";position:absolute;inset:-.6rem -.5rem}
 #garland .past{background:var(--deep)}#garland .next{background:#fff;box-shadow:0 0 0 .3rem var(--gold)}
-#bar{position:absolute;inset:3.35rem 3.5rem auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#bar{position:absolute;inset:3.1rem 3.5rem auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 h1{font-size:3.5rem;font-weight:700;letter-spacing:-.025em;line-height:1}
 #bar p{font-size:1.6rem;margin-top:.45rem}
-#clock{font-size:5.2rem;font-weight:800;letter-spacing:-.02em;line-height:.9;white-space:nowrap}
+#clock{font-size:4.8rem;font-weight:800;letter-spacing:-.02em;line-height:.9;white-space:nowrap}
 #clock small{font-size:2.6rem;font-weight:600;color:inherit;letter-spacing:0;margin:0}
 #info{text-align:right}#wish{font-size:2.2rem!important;font-weight:600;margin:0!important}
 #info b{color:var(--gold);font-weight:700}
@@ -49,10 +49,11 @@ h1{font-size:3.5rem;font-weight:700;letter-spacing:-.025em;line-height:1}
 .h [lang=en]{font-size:1.35rem;color:var(--mute);margin-top:.35rem}
 small{font-size:1.45rem;color:var(--mute);font-weight:500;margin-top:.45rem}
 .no{font-size:2.9rem;font-weight:700;letter-spacing:-.01em}
+.r:not(.h,.n)>div:first-child{flex-direction:row;align-items:center;justify-content:flex-start;gap:1rem}.r:not(.h,.n)>div:first-child small{margin:0}
 .f{font-size:4.9rem;font-weight:800;letter-spacing:-.025em;line-height:.9}
-.a{font-size:3rem;font-weight:500}.w{font-size:3.6rem;font-weight:700}.w b{color:var(--red)}
+.a{font-size:3.2rem;font-weight:500}.w{font-size:3.2rem;font-weight:700}.w b{color:var(--red)}
 :root[data-theme=dark] .w b{color:#ffa3a3}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .w b{color:#ffa3a3}}
-.s{font-size:1.65rem;font-weight:600}
+.s{font-size:1.8rem;font-weight:700}
 /* Pita emas: gate tutup di setiap baris */
 .r>.g{align-items:center;padding:0;background:linear-gradient(90deg,var(--fold) 0 .5rem,var(--gold) .5rem 1rem,var(--fold) 1rem 1.12rem,transparent 1.12rem calc(100% - 1.12rem),var(--fold) calc(100% - 1.12rem) calc(100% - 1rem),var(--gold) calc(100% - 1rem) calc(100% - .5rem),var(--fold) calc(100% - .5rem)) var(--gold);color:var(--brown)}
 .g .f{font-size:4.6rem}
@@ -62,9 +63,10 @@ small{font-size:1.45rem;color:var(--mute);font-weight:500;margin-top:.45rem}
 .n::before{content:"";position:absolute;inset:.55rem 0;border-block:.14rem solid var(--gold);pointer-events:none}
 .n.soon{background:#c2202f}.n.shut{background:var(--dark)}.n.off{background:var(--deep)}
 .n small,.n .w b{color:inherit!important}
+.n .s .ob{color:var(--gold)!important;font-weight:700;font-size:1.9rem;margin-top:.5rem;white-space:nowrap}
 .n .k{font-size:1.7rem;font-weight:600;margin-bottom:.8rem}.n .no{font-size:3.9rem}
-.n .f{font-size:8.6rem}.n .a{font-size:3.6rem}.n .w{font-size:4.6rem}
-.n .s{font-size:2.35rem;font-weight:700;white-space:normal;line-height:1.05;letter-spacing:-.01em;padding-right:1.5rem}
+.n .f{font-size:7.8rem}.n .a,.n .w{font-size:3.8rem}
+.n .s{font-size:2.1rem;font-weight:700;white-space:normal;line-height:1.05;letter-spacing:-.01em;padding-right:1.5rem}
 .n>.g{position:relative;z-index:2;margin:-.7rem -.9rem;border-radius:.9rem;box-shadow:0 .5rem 0 #0000002e;background:var(--gold);outline:.14rem solid var(--fold);outline-offset:-.75rem}
 .n .g .f{font-size:8.4rem}.n .g p{font-size:2.1rem;font-weight:700;margin-top:.7rem;letter-spacing:-.01em}
 .n.shut .g .f{text-decoration:line-through;text-decoration-thickness:.6rem}
@@ -73,9 +75,9 @@ small{font-size:1.45rem;color:var(--mute);font-weight:500;margin-top:.45rem}
 #scene{position:absolute;inset:.9rem 0 4.9rem}
 #scene>*,.lm,.pine{position:absolute}
 #hills{inset:auto 0 0;width:100%;height:85%}
-.lm{bottom:0;transform:translateX(-50%);height:5.6rem}.lm svg{height:100%;display:block}.pine{bottom:0}
+.lm{bottom:0;transform:translateX(-50%);height:4.4rem}.lm svg{height:100%;display:block}.pine{bottom:0}
 .D{fill:var(--dark)}.S{fill:var(--cap)}.W{fill:var(--gold)}.P{fill:var(--pine2)}
-.lb{position:absolute;bottom:4rem;white-space:nowrap;font-size:1.6rem;font-weight:600;line-height:1.15}
+.lb{position:absolute;bottom:4.7rem;transform:translateX(-50%);white-space:nowrap;font-size:1.6rem;font-weight:600;line-height:1.15}
 #rail{left:13%;right:13%;bottom:-.35rem;height:.7rem;border-radius:1rem;background:repeating-linear-gradient(120deg,#fffaf5 0 1rem,#c93443 1rem 2rem);z-index:1}
 #train{bottom:.35rem;width:19rem;transform:translateX(-50%);z-index:1}#train svg{display:block;width:100%;overflow:visible}
 #train p{position:absolute;left:50%;bottom:calc(100% + .5rem);white-space:nowrap;font-size:1.45rem;font-weight:600;background:var(--paper);color:#2a0c11;border-radius:.5rem;padding:.25rem .8rem}
@@ -100,11 +102,12 @@ html{font-size:min(calc(100vw/56),calc(100dvh/108));--cols:10.5rem 11.25rem 12.5
 #board{grid-template-rows:9rem minmax(0,2.6fr) repeat(5,minmax(0,1fr))}
 .r>div,.r>div:nth-child(2){padding-left:.8rem}.r>div:first-child{padding-left:2rem}.r:not(.n)>.s{display:none}
 .h>div{white-space:normal;font-size:1.65rem}.h [lang=en]{font-size:1.5rem}.h>.g{font-size:1.9rem;text-align:center}
+.r:not(.h,.n)>div:first-child{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}.r:not(.h,.n)>div:first-child small{margin-top:.3rem}
 .no{font-size:2.5rem}.f{font-size:3.6rem}.g .f{font-size:3.7rem}.a{font-size:2.6rem}.w{font-size:2.9rem}small{font-size:1.6rem}
 .n{grid-template-rows:minmax(0,1fr) auto}.n .k{font-size:1.6rem;white-space:normal}.n .no{font-size:2.6rem}.n .f{font-size:3.8rem}.n .g .f{font-size:4.3rem}.n .a{font-size:2.8rem}.n .w{font-size:3.1rem}.n .g p{font-size:1.8rem;white-space:normal;text-align:center;padding:0 1rem}
 .n>.s{grid-column:1/-1;order:9;font-size:3rem;padding:.4rem 2rem 1.9rem!important;flex-direction:row!important;justify-content:flex-start!important;align-items:baseline;gap:1rem}.n .s small{font-size:1.9rem}
-.n>.g{margin:-.6rem -.4rem .4rem}.n.shut .g .f{text-decoration-thickness:.3rem}
-#base{height:18.5rem}#scene{bottom:10.5rem}.lm{height:4.4rem}#train{width:12rem}#train p{font-size:1.7rem}.lb{display:none}
+.n>.g{margin:-.6rem -.4rem .4rem}.n .s small:not(.ob){display:none}.n .s .ob{font-size:2.1rem;margin:0}.n.shut .g .f{text-decoration-thickness:.3rem}
+#base{height:18.5rem}#scene{bottom:10.5rem}#train{width:12rem}#train p{font-size:1.7rem}.lb{display:none}
 #msg0{height:10.5rem;flex-wrap:wrap;padding:.8rem 2rem;gap:.7rem;align-content:center}#msg0 p{font-size:2.3rem;white-space:normal;width:100%}#msg0 p [lang=en]{font-size:1.7rem;margin:.2rem 0 0;display:block}.ctl{margin:0}
 }
 dialog{margin:auto;width:min(720px,94vw);max-height:90dvh;overflow:auto;border:0;border-radius:18px;padding:24px;background:var(--snow);color:var(--ink);font-size:16px;line-height:1.5}
@@ -162,7 +165,7 @@ summary{cursor:pointer;font-size:18px;font-weight:600;margin-top:22px;min-height
 <h3>Lihat tiap keadaan</h3>
 <div class="row" id="pre"><button data-s="wait">Menunggu</button><button data-s="open">Gate buka</button><button data-s="soon">Hampir tutup</button><button data-s="shut">Gate ditutup</button><button data-s="night">Layanan selesai</button></div>
 <h3>Simulasi dan aturan gate</h3>
-<div class="row"><label>Mulai jam <input type="time" id="sim"></label><label>Kecepatan <select id="spd"><option value="1">1×</option><option value="10">10×</option><option value="60">60×</option></select></label><label>Gate buka sebelum tutup <select id="gopen"><option value="10">10 menit</option><option value="15" selected>15 menit</option><option value="25">25 menit</option></select></label><label>Gate tutup <select id="gate"><option value="3">3 menit</option><option value="5" selected>5 menit</option><option value="10">10 menit</option></select></label></div>
+<div class="row"><label>Mulai jam <input type="time" id="sim"></label><label>Kecepatan <select id="spd"><option value="1">1×</option><option value="10">10×</option><option value="60">60×</option></select></label><label>Gate buka sebelum tutup <select id="gopen"><option value="6" selected>6 menit (buka :05 dan :35)</option><option value="10">10 menit</option><option value="15">15 menit</option></select></label><label>Gate tutup <select id="gate"><option value="3">3 menit</option><option value="5" selected>5 menit</option><option value="10">10 menit</option></select></label></div>
 <details><summary>Semua jadwal hari ini</summary><div class="scroll"><table id="all"></table></div></details>
 <details><summary>Ubah jadwal arah ini</summary><p>Satu perjalanan per baris: jam berangkat, jam di Cimahi, jam tiba.</p><textarea id="ed" aria-label="Jadwal"></textarea><div class="row"><button id="save">Simpan jadwal</button><button id="reset">Pakai jadwal awal</button></div><p id="msg" role="status"></p></details>
 <p id="src"></p>
@@ -203,19 +206,21 @@ function tick(){
   // Yang sudah berangkat keluar dari papan; sisa hari ini disambung jadwal besok
   const q=[...(over?[]:trips.slice(i)).map(r=>({r})),...tmr.map(r=>({r,b:1}))].slice(0,6),last=trips[trips.length-1],bp=dir==='bp';
   set('clock',`${hm(n)}<small>:${p(n%60)}</small>`);
-  const H=[bp?['Nomor kereta','Train no.']:['Tujuan','Destination'],['Feeder berangkat','Feeder departs'],['Gate tutup','Gate closes'],['Tiba '+(bp?N[2]:N[1]),'Feeder arrives'],bp?['Whoosh ke Halim','Whoosh departs']:['Tiba '+N[2],'Feeder arrives'],['Status','Status']];
+  const H=[bp?['Nomor kereta','Train no.']:['Tujuan','Destination'],['Feeder berangkat','Feeder departs'],['Gate tutup','Gate closes'],['Tiba '+(bp?N[2]:N[1]),'Feeder arrives'],bp?['Whoosh ke Halim','Whoosh departs']:['Tiba '+N[2],'Feeder arrives'],['Status gate','Gate status']];
   let h='<div class="r h" role="row">'+H.map((c,k)=>`<div role="columnheader" class="${k===2?'g':k===5?'s':''}">${c[0]}<span lang="en">${c[1]===c[0]?'&nbsp;':c[1]}</span></div>`).join('')+'</div>';
   q.forEach(({r,b},k)=>{
     const v=wh(r),left=r[0]-n+(b?86400:0),cl=left-g,c1=v?.no||N[2],c1b=v?'KF-'+v.no.slice(1):'KA Feeder';
-    const st=over?'off':left<=g?'shut':left<=g+300?'soon':left<=g+go?'open':'wait';
+    const st=over?'off':left<=g?'shut':left<=g+180?'soon':left<=g+go?'open':'wait';
     const flag=!b&&r===last?'terakhir hari ini':'';
-    const [s1,s2]=k?b?['Terjadwal besok','Tomorrow']:[span(left)+' lagi',flag?'Terakhir, last train':spanEn(left)]:{off:['Layanan hari ini selesai','Service has ended today'],wait:['Tunggu, gate belum buka','Please wait'],open:['Silakan masuk gate','Please enter the gate'],soon:['Segera masuk gate','Hurry, gate is closing'],shut:['Gate sudah ditutup','Gate closed, ask our staff']}[st];
+    const op=hm(r[0]-g-go),to=left-g-go;
+    const [s1,s2]=k?[`Gate buka ${op}`,b?'besok':flag?'kereta terakhir':to>0?'dalam '+span(to):'sudah buka']:{off:['Layanan hari ini selesai','Service ended today'],wait:['Mohon tunggu','Please wait'],open:['Silakan masuk gate','Please enter the gate'],soon:['Segera masuk gate','Hurry, gate is closing'],shut:['Gate sudah ditutup','Gate closed, ask our staff']}[st];
+    const ob=k||st==='shut'?'':`<small class="ob">${st==='open'||st==='soon'?'Gate dibuka':'Gate buka'} ${op}</small>`;
     h+=`<div role="row" class="r ${k?'':'n '+st}"><div role="cell">${k?'':`<span class="k">${over?'Kereta pertama besok':flag?'Kereta terakhir':'Kereta berikutnya'}</span>`}<span class="no">${c1}</span><small>${c1b}</small></div>`
       +`<div role="cell"><span class="f">${hm(r[0])}</span></div>`
       +`<div role="cell" class="g"><span class="f">${hm(r[0]-g)}</span>${k?'':`<p>${st==='shut'?'sudah tutup':span(cl)+' lagi'}</p>`}</div>`
       +`<div role="cell"><span class="a">${hm(bp?r[2]:r[1])}</span></div>`
       +`<div role="cell"><span class="w"><b>${bp?v?.go||'–':hm(r[2])}</b></span></div>`
-      +`<div role="cell" class="s">${s1}<small lang="en">${s2}</small></div></div>`});
+      +`<div role="cell" class="s">${s1}<small${k?'':' lang="en"'}>${s2}</small>${ob}</div></div>`});
   set('board',h);
   // Kereta di panorama
   const X=XS,tx=run?(n<run[1]?X[0]+(n-run[0])/(run[1]-run[0])*(X[1]-X[0]):X[1]+(n-run[1])/(run[2]-run[1])*(X[2]-X[1])):X[0];
@@ -248,7 +253,7 @@ const PINE='<svg viewBox="0 0 60 100" height="100%"><path class="D" d="M26 84h8v
 
 function setup(){
   const N=NAMES[dir];
-  $('marks').innerHTML=N.map((s,k)=>`<div class="lm" style="left:${[6.6,50,93.2][k]}%">${LM[s]}</div><span class="lb" style="${['left:13%','left:54.5%','right:13%'][k]}">${s}</span>`).join('')+[27,29,38,40.5,66,68,74].map((x,k)=>`<div class="pine" style="left:${x}%;height:${[3.4,4.6,3.8][k%3]}rem">${PINE}</div>`).join('');
+  $('marks').innerHTML=N.map((s,k)=>`<div class="lm" style="left:${[6.6,50,93.2][k]}%">${LM[s]}</div><span class="lb" style="left:${[6.6,50,93.2][k]}%">${s}</span>`).join('')+[31,33,67,69].map((x,k)=>`<div class="pine" style="left:${x}%;height:${[3.4,4.6,3.8][k%3]}rem">${PINE}</div>`).join('');
   $('dest').textContent='KA Feeder ke '+N[2];$('destsub').textContent=`Feeder train from ${N[0]} to ${N[2]}`;
   $('src').textContent=(dir==='bp'?'Jadwal Integrasi Whoosh dan KA Feeder, 12-03-26. Kereta 05:46, 06:16, dan 06:46 hanya Senin–Sabtu. Nomor kereta setelah G1016 meneruskan pola papan lama dan perlu dicek.':'Arah ke Bandung masih memakai cuplikan Metro TV, 2 Juni 2026, belum jadwal resmi.')+' Rancangan, belum papan resmi.';
   $('ed').value=data[dir];$('msg').textContent='';
@@ -259,8 +264,8 @@ function setup(){
 function simAt(s){sim=((s%86400)+86400)%86400;t0=performance.now();said.clear();tick()}
 for(const d of['bp','pb'])$(d).onclick=()=>{dir=d;setup()};
 $('snd').onclick=e=>{sound=!sound;e.target.textContent=sound?'Suara aktif':'Suara mati';e.target.setAttribute('aria-pressed',sound);if(sound){said.delete('on');say('on','Pengumuman suara aktif.')}};
-$('pre').onclick=e=>{const s=e.target.dataset.s;if(!s)return;const g=$('gate').value*60,go=$('gopen').value*60,t=trips[Math.floor(trips.length*.72)][0];$('cfg').close();simAt(s==='night'?77400:t-({wait:g+go+240,open:Math.min(g+720,g+go),soon:g+150,shut:200}[s]))};
-$('demo').onclick=()=>{const t=trips[Math.floor(trips.length*.72)][0];simAt(t-$('gate').value*60-840)};
+$('pre').onclick=e=>{const s=e.target.dataset.s;if(!s)return;const g=$('gate').value*60,go=$('gopen').value*60,t=trips[Math.floor(trips.length*.72)][0];$('cfg').close();simAt(s==='night'?77400:t-({wait:g+go+240,open:g+go-90,soon:g+150,shut:200}[s]))};
+$('demo').onclick=()=>{const t=trips[Math.floor(trips.length*.72)][0];simAt(t-$('gate').value*60-$('gopen').value*60-240)};
 $('sim').oninput=()=>{const v=$('sim').value;if(v)simAt(v.split(':')[0]*3600+v.split(':')[1]*60)};
 $('spd').onchange=()=>{const c=now();spd=+$('spd').value;simAt(c)};
 $('live').onclick=()=>{sim=null;spd=1;$('spd').value=1;$('sim').value='';said.clear();tick()};
