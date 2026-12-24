@@ -26,7 +26,7 @@ Rancang ulang papan jadwal (PIDS) KA Feeder di Stasiun Bandung. Keluhan penumpan
 - Kereta yang sudah berangkat dihapus dari papan. Antrean disambung jadwal besok.
 - Header merah: judul tujuan, jam di tengah (di atas pita), ucapan dan jumlah kereta tersisa di kanan. Lampu di atas = satu per perjalanan hari ini.
 - Panorama bawah: Bandung, Cimahi, Padalarang digambar SVG, kereta bergerak sesuai jadwal. Di bawahnya aturan gate dalam dua bahasa dan tombol.
-- Bahasa: Indonesia utama, Inggris kecil (`[lang=en]`). Font Outfit (Google Fonts). Mode terang dan gelap, mengikuti perangkat atau dipilih di Pengaturan.
+- Bahasa: Indonesia utama, Inggris kecil (`[lang=en]`). Font Outfit, ditanam di `index.html` sebagai base64 woff2 (variable 400–800, subset latin). Mode terang dan gelap, mengikuti perangkat atau dipilih di Pengaturan.
 - Acuan bentuk kolom: screenshot papan original (jam di tengah header merah, kolom nomor kereta, feeder, tiba, Whoosh, status).
 
 ## Struktur `index.html`
@@ -62,7 +62,7 @@ Screenshot dengan Playwright (Chromium) di beberapa ukuran: 1920×1080, 1920×12
 
 ## Pekerjaan berikutnya
 
-1. Tanam font Outfit ke dalam file (base64 woff2) supaya jalan tanpa internet di jaringan tertutup stasiun.
+1. ~~Tanam font Outfit ke dalam file (base64 woff2) supaya jalan tanpa internet.~~ Selesai 24 Desember 2026.
 2. Tanyakan rasio dan resolusi layar PIS asli. Screenshot original berukuran 1920×1200 (16:10). Kalau layarnya 16:10, kunci rasio ke 16:10 supaya tidak ada bingkai.
 3. Cocokkan nomor kereta dan jadwal dengan data resmi. Cek perubahan jadwal Natal dan Tahun Baru.
 4. Cari jadwal resmi arah ke Bandung. Aturan gate buka :05/:35 hanya berlaku untuk arah ke Padalarang.
