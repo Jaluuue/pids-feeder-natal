@@ -63,10 +63,13 @@ small{font-size:1.45rem;color:var(--mute);font-weight:500;margin-top:.45rem}
 .n{position:relative;color:var(--paper);background:var(--pine);--b:var(--pine)}
 .n::before{content:"";position:absolute;inset:.55rem 0;border-block:.14rem solid var(--gold);pointer-events:none}
 .n.soon{background:#c2202f}.n.shut{background:var(--dark)}.n.off{background:var(--deep)}
-.n small,.n .w b{color:inherit!important}
+.n small,.n .w b,.wh b{color:inherit!important}
 .n .s .ob{color:var(--gold)!important;font-weight:700;font-size:1.9rem;margin-top:.5rem;white-space:nowrap}
 .n .k{font-size:1.55rem;font-weight:600;margin-bottom:.8rem}.n .no{font-size:3.9rem}
 .n .f{font-size:8.6rem}.n .a,.n .w{font-size:3.8rem}
+/* Label kado: jam Whoosh berangkat */
+.wh{align-self:flex-start;font-size:3.6rem;padding:.4rem .9rem;border-radius:.7rem;background:var(--red);color:var(--paper)}
+.n .wh{font-size:4.2rem;padding:.7rem .9rem;background:var(--paper);color:#b01c2a}
 .n .s{font-size:1.9rem;font-weight:700;white-space:normal;line-height:1.05;letter-spacing:-.015em;padding-right:.4rem}
 .n>.g{position:relative;z-index:2;margin:-.7rem -.9rem;border-radius:.9rem;box-shadow:0 .5rem 0 #0000002e;background:var(--gold);outline:.14rem solid var(--fold);outline-offset:-.75rem}
 .n .g .f{font-size:8.4rem}.n .g p{font-size:2.1rem;font-weight:700;margin-top:.7rem;letter-spacing:-.01em}
@@ -84,7 +87,7 @@ small{font-size:1.45rem;color:var(--mute);font-weight:500;margin-top:.45rem}
 #train p{position:absolute;left:50%;bottom:calc(100% + .5rem);white-space:nowrap;font-size:1.45rem;font-weight:600;background:var(--paper);color:#2a0c11;border-radius:.5rem;padding:.25rem .8rem}
 #train p:empty{display:none}
 #msg0{position:relative;height:4.9rem;background:var(--deep);display:flex;align-items:center;gap:1.6rem;padding:0 3.5rem}
-#msg0 p{font-size:2.35rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap}#msg0 p [lang=en]{font-size:1.65rem;margin-left:1rem}
+#msg0 p{position:absolute;inset-inline:0;text-align:center;pointer-events:none;font-size:2.35rem;font-weight:700;letter-spacing:-.01em;white-space:nowrap}#msg0 [lang=en]{font-weight:inherit}
 .ctl{margin-left:auto;display:flex;gap:.7rem}
 .ctl button{font:500 max(1.25rem,8px) Outfit,sans-serif;white-space:nowrap;color:var(--paper);background:var(--dark);border:0;border-radius:99px;padding:.65em 1.1em;cursor:pointer}
 .ctl button:hover{background:var(--pine)}.ctl button:active{transform:scale(.97)}.ctl [hidden]{display:none}
@@ -202,14 +205,15 @@ function tick(){
       +`<div role="cell"><span class="f">${hm(r[0])}</span></div>`
       +`<div role="cell" class="g"><span class="f">${hm(r[0]-g)}</span>${k?'':`<p>${st==='shut'?'sudah tutup':span(cl)+' lagi'}</p>`}</div>`
       +`<div role="cell"><span class="a">${hm(bp?r[2]:r[1])}</span></div>`
-      +`<div role="cell"><span class="w"><b>${bp?v?.go||'–':hm(r[2])}</b></span></div>`
+      +`<div role="cell"><span class="w${bp&&v?.go?' wh':''}"><b>${bp?v?.go||'–':hm(r[2])}</b></span></div>`
       +`<div role="cell" class="s">${s1}<small${k?'':' lang="en"'}>${s2}</small>${ob}</div></div>`});
   set('board',h);
   // Kereta di panorama
   const X=XS,tx=run?(n<run[1]?X[0]+(n-run[0])/(run[1]-run[0])*(X[1]-X[0]):X[1]+(n-run[1])/(run[2]-run[1])*(X[2]-X[1])):X[0];
   $('train').style.left=tx+'%';const tp=$('train').firstElementChild,tl=run?`Kereta ${hm(run[0])} menuju ${n<run[1]?N[1]:N[2]}, tiba ${hm(n<run[1]?run[1]:run[2])}`:'';if(tp.textContent!==tl)tp.textContent=tl;tp.style.transform=`translateX(-${tx}%)`;
   const m=$('gate').value;
-  set('rule',`Gate ditutup ${m} menit sebelum kereta berangkat <span lang="en">Gate closes ${m} minutes before departure</span>`);
+  // Bergantian tiap 6 detik, memakai waktu asli supaya simulasi cepat tidak membuatnya berkedip
+  set('rule',performance.now()%12000<6000?`Gate ditutup ${m} menit sebelum kereta berangkat`:`<span lang="en">Gate closes ${m} minutes before departure</span>`);
   set('left',over?`<b>${tmr.length}</b> kereta besok mulai ${hm(tmr[0][0])}`:`<b>${trips.length-i}</b> kereta lagi hari ini`);
   lamps(trips.length,over?trips.length:i);
   if(performance.now()>wishT)set('wish',greet);
