@@ -16,7 +16,7 @@ Rancang ulang papan jadwal (PIDS) KA Feeder di Stasiun Bandung. Keluhan penumpan
 - Satu layar penuh tanpa scroll, **dikunci rasio 16:9**. Layar lain mendapat bingkai.
 - Tema Natal, kreatif, tetap mudah dibaca penumpang.
 - Setiap baris wajib menampilkan **waktu gate tutup = 5 menit sebelum feeder berangkat**.
-- Gate buka muncul di kolom Status, tiap menit :05 dan :35 untuk arah ke Padalarang.
+- Gate buka punya kolom sendiri di antara Feeder berangkat dan Gate tutup, tiap menit :05 dan :35 untuk arah ke Padalarang.
 - Skill desain yang dipakai: `design-taste-frontend` (MOTION_INTENSITY 3: tidak ada animasi otomatis, hanya transisi `:active`). Tanpa emoji dan tanpa font Inter.
 - Semua fitur lama dipertahankan.
 
@@ -33,7 +33,7 @@ Rancang ulang papan jadwal (PIDS) KA Feeder di Stasiun Bandung. Keluhan penumpan
 
 Satu file, urutan: `<style>` global, lalu header, `#board`, footer panorama, `<dialog id="cfg">`, `<script>` (semua dalam satu blok `{ }`), dan skrip modul kecil di akhir untuk memulihkan isian form saat artifact di-reload (boleh dibuang di luar claude.ai).
 
-**Stage 16:9.** `html{font-size:min(100vw/120, 100dvh/67.5)}`, `body` berukuran `120rem × 67.5rem`, `html` memusatkan body dan bingkai berwarna `--dark`. Semua ukuran memakai `rem`, jadi skala otomatis. Kolom tabel: `--cols` di `html`. Baris tabel dibuat lewat CSS grid (`.r`), kolom ketiga `.g` adalah pita emas.
+**Stage 16:9.** `html{font-size:min(100vw/120, 100dvh/67.5)}`, `body` berukuran `120rem × 67.5rem`, `html` memusatkan body dan bingkai berwarna `--dark`. Semua ukuran memakai `rem`, jadi skala otomatis. Kolom tabel: `--cols` di `html`. Baris tabel dibuat lewat CSS grid (`.r`), kolom keempat `.g` adalah pita emas.
 
 **Data (di `<script>`).**
 - `ROWS`: 31 keberangkatan 05:46–20:46 tiap 30 menit (menit sejak 00:00). Format teks `BASE.bp` tiap baris: `berangkat Cimahi tiba`.
